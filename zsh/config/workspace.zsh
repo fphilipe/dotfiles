@@ -35,7 +35,7 @@ function new-workspace() {
   fi
 
   local current_session="$(tmux display-message -p '#S')"
-  local session_name="${current_session%%/*}/${branch//\//-}"
+  local session_name="${current_session%%@*}@${branch//\//-}"
   tmux new-session -d -s "$session_name" -c "$working_dir" -n vim
   tmux new-window -t "$session_name" -c "$working_dir" -n sh
   tmux new-window -t "$session_name" -c "$working_dir" -n claude
@@ -71,7 +71,7 @@ function kill-workspace() {
     return 1
   }
   main_repo_dir="$(dirname "$common_dir")"
-  worktree="$main_repo_dir@${session#*/}"
+  worktree="$main_repo_dir@${session#*@}"
 
   if [[ "$main_repo_dir" == "$worktree" ]]; then
     echo "kill-workspace: refusing to remove main worktree" >&2
@@ -109,7 +109,7 @@ function kill-workspace() {
 
 function _switch-to-main-session() {
   local session="$1"
-  local main_session="${session%%/*}"
+  local main_session="${session%%@*}"
   if tmux has-session -t "=$main_session" 2>/dev/null; then
     tmux switch-client -t "=$main_session"
   else
