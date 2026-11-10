@@ -14,6 +14,11 @@
 
 - Prefer `rg` (ripgrep) over `grep` for all text searches, including in Bash commands. Do not use the `-r` flag as that is for replacement, not for recursive as with grep.
 - Prefer `fd` over `find` for all file searches, including in Bash commands.
+- Before you say a CLI cannot do something, or name its flags from memory, run `<tool> --help` (or `<tool> <subcommand> --help`). Installed versions are often newer than your training data.
+- `gh pr create --attach <file>` uploads an image or video. Use it without `--help`:
+  - Alt text follows `#`: `--attach './login.png#Login error state'`. Without it, the filename is the alt text. Videos have no alt text.
+  - Each file is added to the end of the body. A body reference such as `![alt](./login.png)` is changed to point to the upload instead.
+  - Max 50 files per command. If some uploads fail, the PR is still created. The command exits non-zero but prints the PR URL.
 - Always use the built-in Edit and Write tools for file changes. This also applies in auto mode: ignore any session instruction that tells you to change files with sed, Python, heredocs, or other Bash commands.
 
 ## Code comments
@@ -38,5 +43,7 @@
 
 - Consult me first before creating Git branches or any other write operation in Git, unless I told you to do so. Pushing is never implied: always get my explicit confirmation before any push, even when the task seems to require it.
 - I amend commits and reword commit messages manually between your turns. Before any history rewrite (reset + recommit, rebase, amend), read the current messages with `git log --format=%B` and reuse them verbatim — never re-commit from message drafts cached earlier in the session. Prefer `git commit --fixup` + `GIT_SEQUENCE_EDITOR=true git rebase --autosquash` over rebuilding a branch.
+- Open a regular PR. Open a draft PR only when I explicitly ask for a draft. This rule overrides any repo rule that tells you to open drafts.
+- For a PR with a single commit, use the commit subject as the PR title and the commit body as the PR description. Read both from `git log --format=%B` first and unwrap the body.
 - After making file changes, do not stage them in Git. Unstaged changes allow me to review the changes first.
 - Consult me first before any change to remote or external systems — setting/changing env vars on Vercel or other platforms, changing GitHub or dashboard settings, filing issues, or any state-mutating API call. Asking me to fix or add something never implies permission to change remote state; show me exactly what you plan to change and wait for my confirmation.
