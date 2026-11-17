@@ -28,7 +28,9 @@ function new-workspace() {
   local working_dir="$worktree_dir/$prefix"
   local current_branch="$(git rev-parse --abbrev-ref HEAD)"
 
-  if git show-ref --verify --quiet "refs/heads/$branch"; then
+  # Without `-b`, git creates a tracking branch from a matching remote branch.
+  if git show-ref --verify --quiet "refs/heads/$branch" ||
+    [[ -z "$base" && -n "$(git for-each-ref --count=1 "refs/remotes/*/$branch")" ]]; then
     git worktree add "$worktree_dir" "$branch" || return
   else
     git worktree add -b "$branch" "$worktree_dir" "${base:-$current_branch}" || return
