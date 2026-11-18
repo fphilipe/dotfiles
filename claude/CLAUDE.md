@@ -41,7 +41,7 @@
 
 ## Git and remote systems
 
-- Consult me first before creating Git branches or any other write operation in Git, unless I told you to do so. Pushing is never implied: always get my explicit confirmation before any push, even when the task seems to require it.
+- Consult me first before creating Git branches or any other write operation in Git, unless I told you to do so. Pushing is never implied: always get my explicit confirmation before any push, even when the task seems to require it. Exception: when I ask you to open a PR, push the branch without asking.
 - I amend commits and reword commit messages manually between your turns. Before any history rewrite (reset + recommit, rebase, amend), read the current messages with `git log --format=%B` and reuse them verbatim — never re-commit from message drafts cached earlier in the session. Prefer `git commit --fixup` + `GIT_SEQUENCE_EDITOR=true git rebase --autosquash` over rebuilding a branch.
 - Open a regular PR. Open a draft PR only when I explicitly ask for a draft. This rule overrides any repo rule that tells you to open drafts.
 - For a PR with a single commit, use the commit subject as the PR title and the commit body as the PR description. Read both from `git log --format=%B` first and unwrap the body.
