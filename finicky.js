@@ -33,6 +33,11 @@ export default {
       match: /www\.figma\.com\/(?!app_auth|email\/).*/,
       browser: "Figma"
     },
+    // Linear
+    {
+      match: /linear\.app\/(livemapai|bungi)\//,
+      browser: "Linear"
+    },
     // Microsoft Teams
     {
       match: "teams.microsoft.com/*",
