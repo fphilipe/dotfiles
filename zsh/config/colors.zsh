@@ -7,7 +7,9 @@ export LSCOLORS="Gxfxcxdxbxegedabagacad"
 
 # Base16 Shell
 BASE16_SHELL=$HOME/.config/base16-shell/
-[ -n "$PS1" ] && [ -s $BASE16_SHELL/profile_helper.sh ] && source "$BASE16_SHELL/profile_helper.sh"
+# Other terminals keep their own theme. `LC_TERMINAL` and not `TERM_PROGRAM`,
+# because tmux sets `TERM_PROGRAM` to `tmux`.
+[[ -n $PS1 && $LC_TERMINAL == iTerm2 && -s $BASE16_SHELL/profile_helper.sh ]] && source "$BASE16_SHELL/profile_helper.sh"
 
 base16_random() {
   local scripts=($BASE16_SHELL/scripts/base16-*.sh)

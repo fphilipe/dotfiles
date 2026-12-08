@@ -50,6 +50,7 @@ Plug 'janko-m/vim-test' "{{{
   nmap <silent> <leader>tl :silent! noautocmd wa \| TestLast<CR>
   nmap <silent> <leader>tg :silent! noautocmd wa \| TestVisit<CR>
 "}}}
+Plug 'jsit/disco.vim'
 Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
 Plug 'junegunn/fzf.vim' "{{{
   " An unset variable stays literal in `rtp`, and Vim then treats the `$` as
@@ -421,9 +422,17 @@ augroup end
 " The theme comes from the `~/.base16_theme` symlink, not from `$BASE16_THEME`,
 " so it also works when Vim starts without shell env (MacVim from Finder).
 let s:base16_theme = fnamemodify(resolve(expand('~/.base16_theme')), ':t:r')
-if s:base16_theme =~# '^base16-' && get(g:, 'colors_name', '') != s:base16_theme
-  let base16colorspace=256
-  execute 'colorscheme' s:base16_theme
+" In a terminal, base16 needs the palette that base16-shell sets, and
+" base16-shell exports `$BASE16_THEME`. disco uses only the terminal's own
+" palette.
+if has('gui_running') || exists('$BASE16_THEME')
+  if s:base16_theme =~# '^base16-' && get(g:, 'colors_name', '') != s:base16_theme
+    let base16colorspace=256
+    execute 'colorscheme' s:base16_theme
+  endif
+else
+  set notermguicolors
+  colorscheme disco
 endif
 
 augroup LspDiffDisable
