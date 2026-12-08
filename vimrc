@@ -186,7 +186,6 @@ let &t_Ce = "\e[4:0m"
 " suppress all bells
 set novisualbell
 set noerrorbells
-set vb
 
 set mouse=a                     " enable using the mouse if terminal emulator
                                 "    supports it (xterm does)
