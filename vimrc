@@ -443,6 +443,13 @@ augroup end
 " }}}
 " File Type Configurations                                                   {{{
 
+" vim-polyglot highlights fenced code blocks by file type name, so only aliases
+" need a map. This list replaces its defaults, so keep them.
+let g:vim_markdown_fenced_languages = [
+  \ 'c++=cpp', 'viml=vim', 'bash=sh', 'ini=dosini',
+  \ 'js=javascript', 'ts=typescript',
+  \ ]
+
 au FileType javascript,css,less,scss,objc,c,vim setlocal foldmethod=marker
 au FileType javascript,css,less,scss,objc,c setlocal foldmarker={,}
 au FileType coffee,slim,yaml,python setlocal foldmethod=expr
