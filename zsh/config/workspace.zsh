@@ -111,16 +111,18 @@ function kill-workspace() {
 
 function _switch-to-main-session() {
   local session="$1"
-  local main_session="${session%%@*}"
-  if tmux has-session -t "=$main_session" 2>/dev/null; then
-    tmux switch-client -t "=$main_session"
-  else
-    local last_session
-    last_session="$(tmux display-message -p '#{client_last_session}')"
-    if [[ -n "$last_session" && "$last_session" != "$session" ]]; then
-      tmux switch-client -l
+  local main_session="${session%%@*}" client last_session
+  # The user can switch away while `tidy-workspaces` runs.
+  for client in ${(f)"$(tmux list-clients -t "=$session" -F '#{client_name}')"}; do
+    if tmux has-session -t "=$main_session" 2>/dev/null; then
+      tmux switch-client -c "$client" -t "=$main_session"
+    else
+      last_session="$(tmux display-message -c "$client" -p '#{client_last_session}')"
+      if [[ -n "$last_session" && "$last_session" != "$session" ]]; then
+        tmux switch-client -c "$client" -l
+      fi
     fi
-  fi
+  done
 }
 
 function tidy-workspaces() {
