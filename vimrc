@@ -153,6 +153,7 @@ set listchars=tab:▸\ ,trail:·,extends:…,precedes:…,nbsp:·
 set list                        " show above special chars
 set linebreak                   " don't wrap lines in the middle of words
 let &showbreak='↪ '
+set smoothscroll                " scroll wrapped lines by screen line
 set display+=lastline
 set pastetoggle=<F2>            " when in insert mode, press <F2> to go to
                                 "   paste mode, where you can paste mass data
