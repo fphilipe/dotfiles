@@ -141,7 +141,11 @@ function tidy-workspaces() {
   main_repo_dir="${common_dir:h}"
 
   # Upstream shows as `[gone]` only after stale remote-tracking refs are pruned.
-  git -C "$main_repo_dir" fetch --prune --quiet
+  if [[ "$(git -C "$main_repo_dir" branch --show-current)" == "$(git config init.defaultBranch)" ]]; then
+    git -C "$main_repo_dir" pull --prune --quiet
+  else
+    git -C "$main_repo_dir" fetch --prune --quiet
+  fi
 
   local line session session_path worktree branch current_session kill_current
   [[ -n "$TMUX" ]] && current_session="$(tmux display-message -p '#S')"
