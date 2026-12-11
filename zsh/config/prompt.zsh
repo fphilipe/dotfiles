@@ -1,7 +1,7 @@
 # Substitute color vars in PROMPT var.
 setopt prompt_subst
 
-PROMPT='%D{%m/%d %H:%M} %{$fg[magenta]%}%n%{$reset_color%}@%{$fg[yellow]%}$(hostname -s) ${$(git_prompt_info)%.}❯ '
+PROMPT='%D{%m/%d %H:%M} ${$(git_prompt_info)%.}❯ '
 TMOUT=60
 TRAPALRM() {
   zle reset-prompt
@@ -17,6 +17,7 @@ function git_prompt_info() {
   local sha="$(git rev-parse --short HEAD 2> /dev/null)"
   local first_line="$(head -n1 <<< $s)"
   local branch="$(<<< "$first_line" | awk -F '## |\\.\\.\\.' '{print $2}')"
+  [[ "$branch" == "HEAD (no branch)" ]] && branch=HEAD
   local ahead="$(sed -e '/ahead/!d' -e 's/.*ahead \([0-9]*\).*/+\1/' <<< $first_line)"
   local behind="$(sed -e '/behind/!d' -e 's/.*behind \([0-9]*\).*/-\1/' <<< $first_line)"
   local gone="$(sed -e '/\[gone\]$/!d' -e 's/.*/⏏︎/' <<< $first_line)"
