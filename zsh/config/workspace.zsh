@@ -149,7 +149,8 @@ function tidy-workspaces() {
     git -C "$main_repo_dir" fetch --prune --quiet
   fi
 
-  local line session session_path worktree branch current_session kill_current
+  local default_branch="$(git config init.defaultBranch)"
+  local line session session_path worktree branch created current_session kill_current
   [[ -n "$TMUX" ]] && current_session="$(tmux display-message -p '#S')"
 
   for line in ${(f)"$(tmux list-sessions -F "#{session_name}"$'\t'"#{session_path}" 2>/dev/null)"}; do
@@ -161,7 +162,12 @@ function tidy-workspaces() {
     [[ "$worktree" == "$main_repo_dir" ]] && continue
 
     branch="$(git -C "$worktree" rev-parse --abbrev-ref HEAD)"
-    [[ "$(git -C "$worktree" for-each-ref --format='%(upstream:track)' "refs/heads/$branch")" == "[gone]" ]] || continue
+    if [[ "$(git -C "$worktree" for-each-ref --format='%(upstream:track)' "refs/heads/$branch")" != "[gone]" ]]; then
+      git -C "$worktree" merge-base --is-ancestor HEAD "$default_branch" 2>/dev/null || continue
+      # A new branch is also an ancestor of the default branch. Its tip is still the commit it was created from.
+      created="$(git -C "$worktree" reflog show --format=%H "refs/heads/$branch" -- 2>/dev/null | tail -n 1)"
+      [[ "$created" == "$(git -C "$worktree" rev-parse HEAD)" ]] && continue
+    fi
 
     if [[ -n "$(git -C "$worktree" status --porcelain)" ]]; then
       echo "Skipped $session: $worktree is dirty"
