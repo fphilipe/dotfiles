@@ -46,5 +46,6 @@
 - Open a regular PR. Open a draft PR only when I explicitly ask for a draft. This rule overrides any repo rule that tells you to open drafts.
 - Merge a PR with a merge commit when the repo allows it (`gh pr merge --merge`). When merge commits are disabled, rebase (`--rebase`). Squash only when both are disabled or I ask for it. This rule overrides any repo rule that prefers squash.
 - For a PR with a single commit, use the commit subject as the PR title and the commit body as the PR description. Read both from `git log --format=%B` first and unwrap the body.
+- `<TEAM>-NEW`, where `<TEAM>` is any Linear team key (for example `Fixes ENG-NEW` or `Fixes OPS-NEW` in a PR description), is a Linear magic word: Linear creates the issue on the fly in that team. Write it literally, do not ask about it.
 - After making file changes, do not stage them in Git. Unstaged changes allow me to review the changes first.
 - Consult me first before any change to remote or external systems — setting/changing env vars on Vercel or other platforms, changing GitHub or dashboard settings, filing issues, or any state-mutating API call. Asking me to fix or add something never implies permission to change remote state; show me exactly what you plan to change and wait for my confirmation.
