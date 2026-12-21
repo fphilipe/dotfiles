@@ -32,6 +32,7 @@
 - When writing a commit message, briefly explain at a high level what was done (the details are in the code). Explain the *why* of the commit; if you don't know that, ask me.
 - Commit messages must describe only what is in the commit's diff. Out-of-repo actions (dashboard/settings changes, external services) and work that was reverted before committing don't belong; if external state is essential context, phrase it as existing state, not as something the commit did.
 - Do not reference GitHub issues in commit messages (no `Closes #123`). Each rewrite of the commit adds a new reference to the issue. Put the issue reference only in the PR description. Linear issues are exempt: a commit can reference them, for example `Closes ENG-123`.
+- When the conversation names a Linear issue and the branch name holds its ID, end the commit message with `Fixes <ID>` for a bug or `Closes <ID>` for other work (for example `Fixes ENG-547`).
 - Do not use conventional commits.
 - Prefix each commit subject with its scope label, for example `android:` or `ios:`.
 - After the scope label, capitalize the first word of the subject, for example `android: Remove audit tasks`.
