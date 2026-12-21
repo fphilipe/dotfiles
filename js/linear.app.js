@@ -1,5 +1,8 @@
 const text = "Link opened in the Linear app"
 
+// The text shows before the app opens. Leaving at once can cancel the launch.
+const leaveDelay = 500
+
 function leave() {
   if (history.length > 1) {
     history.back()
@@ -14,7 +17,7 @@ function watch() {
   function check() {
     if (!document.body.innerText.includes(text)) return
     observer.disconnect()
-    leave()
+    setTimeout(leave, leaveDelay)
   }
 
   observer.observe(document.body, {
