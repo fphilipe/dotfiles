@@ -25,7 +25,7 @@
 
 - Only write code comments to explain the *why* when it is not obvious from the code (rationale, gotchas, constraints). Do not comment on the *what*, well-named code already says it. Do not comment on how a framework works. Do not reference implementation details that are not strictly necessary, especially details of code far away as they go stale.
 - The comment rule above beats the style of the surrounding code: neighboring files with what-style comments are not license to write more of them, and comments carried along when porting or copying code must be re-judged against the rule, not kept for consistency.
-- In code comments and commit messages (except first line), put code references in backticks: identifiers, file names and paths, CLI commands and flags, config keys, URL paths, and version pins. Prose words stay unquoted.
+- In code comments and commit messages (except first line), put code references in backticks: identifiers, file names and paths, CLI commands and flags, config keys, URL paths, and version pins. Prose words stay unquoted. Commit SHAs are not code references: write them bare, so GitHub links them.
 
 ## Commit messages
 
