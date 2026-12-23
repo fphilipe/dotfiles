@@ -15,7 +15,7 @@ paths=(
   # Heroku toolbelt
   '/usr/local/heroku/bin'
   # PNPM
-  "$PNPM_HOME"
+  "$PNPM_HOME/bin"
   # Python via Homebrew
   "$(brew --prefix python)/libexec/bin"
   # Git contrib (diff-highlight)
