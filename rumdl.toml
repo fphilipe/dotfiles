@@ -1,0 +1,5 @@
+[MD013]
+# Keep each paragraph on one line: no limit, and `--fix` joins wrapped lines.
+line-length = 0
+reflow = true
+reflow-mode = "normalize"
